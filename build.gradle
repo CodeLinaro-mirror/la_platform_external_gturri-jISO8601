@@ -47,3 +47,33 @@ tasks.withType(Jar) { task ->
         ant.checksum algorithm: 'sha1', file: it.archivePath
     }
 }
+
+publishing {
+    publications {
+        myPub(MavenPublication) {
+            from components.java
+            pom {
+                name = 'fr.turri:jISO8601'
+                description = 'Library to parse dates provided in format ISO-8601'
+                url = 'https://codeberg.org/gturri/jISO8601'
+                licenses {
+                    license {
+                        name = 'The MIT License (MIT)'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'gturri'
+                        name = 'Guillaume Turri'
+                        email = 'guillaume.turri@gmail.com'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:https://codeberg.org/gturri/jISO8601.git'
+                    developerConnection = 'scm:git:git@codeberg.org:gturri/jISO8601.git'
+                    url = 'https://codeberg.org/gturri/jISO8601'
+                }
+            }
+        }
+    }
+}

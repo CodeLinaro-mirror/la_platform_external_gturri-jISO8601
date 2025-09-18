@@ -6,3 +6,5 @@ target
 .classpath
 .project
 .gradle
+build
+temp_*

@@ -20,15 +20,14 @@ fi
 
 #TODO: ensure we're at the root of the repo
 #TODO: ensure the version is ok and tag and push the tag
-gradle clean build # generates artefacts in build/libs
-gradle generatePomFileForMavenPublication # generates pom in build/publications/maven/pom-default.xml
+gradle clean build publishMyPubPublicationToMavenLocal
 for FILE in build/libs/*jar; do
   gpg -ab --batch --passphrase "$GPG_PASSPHRASE" "$FILE"
 done
 
-POM_FILE=build/publications/maven/jISO8601-"$VERSION".pom
+POM_FILE=build/publications/myPub/jISO8601-"$VERSION".pom
 
-mv build/publications/maven/pom-default.xml $POM_FILE
+mv build/publications/myPub/pom-default.xml $POM_FILE
 md5sum < "$POM_FILE" | cut -d' ' -f1 > "$POM_FILE".md5
 sha1sum < "$POM_FILE" | cut -d' ' -f1 > "$POM_FILE".sha1
 gpg -ab --batch --passphrase "$GPG_PASSPHRASE" "$POM_FILE"
@@ -39,7 +38,7 @@ rm -rf "$TEMP_DIR"
 FULL_TEMP_DIR="$TEMP_DIR/fr/turri/jISO8601/$VERSION"
 mkdir -p "$FULL_TEMP_DIR"
 cp build/libs/* "$FULL_TEMP_DIR"
-cp build/publications/maven/* "$FULL_TEMP_DIR"
+cp "$POM_FILE"* "$FULL_TEMP_DIR"
 
 pushd "$TEMP_DIR"
 BUNDLE=bundle-"$VERSION".tar.gz
